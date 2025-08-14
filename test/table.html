@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>table</title>
+</head>
+<body>
+    <div class="container">
+     <input type="number" placeholder="userage" id="userAge" >
+     <button onClick="handleAge()"> click</button>
+    </div>
+    <script>
+       function handleAge() {
+    const inputage = document.getElementById("userAge");
+    const age = parseInt(inputage.value);
+
+    if (age >= 0 && age <= 12) {
+        alert(age + " child");
+    } else if (age >= 13 && age <= 19) {
+        alert(age + " teenager");
+    } else if (age >= 20 && age <= 64) {
+        alert(age + " adult");
+    } else {
+        alert(age + " senior");
+    }
+}
+
+    </script>
+</body>
+</html>

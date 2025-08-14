@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order | Starbucks India</title>
+    <link rel="icon"
+    href="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/640px-Starbucks_Corporation_Logo_2011.svg.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+
+        }
+        
+        /* Header */
+        .header {
+            background-color: #fff;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            box-sizing: border-box;
+            position: fixed;
+            width: 100%;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            content: url("https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/640px-Starbucks_Corporation_Logo_2011.svg.png");
+            width: 40px;
+            height: 40px;
+            background-color: #00704A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo::after {
+            content: "";
+            color: white;
+            font-size: 20px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            margin: 0;
+        }
+        
+        .nav-menu li a {
+            text-decoration: none;
+            color: #666;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-menu li a.active {
+            color: #00704A;
+            border-bottom-color: #00704A;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 8px 16px 8px 40px;
+            width: 250px;
+            font-size: 14px;
+        }
+        
+        .search-box::before {
+            content:url("https://www.starbucks.in/assets/icon/search.svg");
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb-section {
+            background-color: #fff;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .breadcrumb {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+        
+        /* Main Section */
+        .main-section {
+            background-color: #1E3932;
+            padding: 5px 0;
+            color: white;
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 20px;
+            padding:  20px;
+            display:inline-flex;
+        }
+        
+        .store-selection {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+        
+        .store-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .location-icon::before {
+            content: "📍";
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        .store-text {
+            font-size: 16px;
+            margin-right: 20px;
+            outline: none;
+            border: none;
+            border-bottom: 1px solid white;
+        }
+        
+        .time-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+        }
+        
+        .time-info::before {
+            content: "🕐";
+            font-size: 16px;
+          
+        }
+        
+        .order-type-buttons {
+            display: flex;
+            margin-left: 250px;
+        }
+        
+        .order-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dine-in-btn {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            
+        }
+        
+        .takeaway-btn {
+            background-color: white;
+            color: #333;
+        }
+        
+        /* Alert */
+        .alert-section {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .alert {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 12px 16px;
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        .alert::before {
+            content: "🔍";
+            margin-right: 8px;
+        }
+        
+        .alert-close {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        /* Category Tabs */
+        .category-section {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+        }
+        
+        .category-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        
+        .category-tab {
+            background: none;
+            border: none;
+            padding: 12px 0;
+            font-size: 16px;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .category-tab.active {
+            color: #00704A;
+            border-bottom-color: #00704A;
+        }
+        
+        /* Products Section */
+        .products-section {
+            background-color: #fff;
+            padding: 30px 0;
+        }
+        
+        .products-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .veg-icon {
+            content: url("https://www.starbucks.in/assets/icon/veg.svg");
+            width: 16px;
+            height: 16px;
+
+            border-radius: 2px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .product-details {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .add-item-btn {
+            background-color: #666;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .search-box input {
+                width: 200px;
+            }
+            
+            .store-selection {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .category-tabs {
+                overflow-x: auto;
+                gap: 20px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo"></div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Gift</a></li>
+                    <li><a href="#" class="active">Order</a></li>
+                    <li><a href="#">Pay</a></li>
+                    <li><a href="#">Store</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Looking for something specific?">
+                </div>
+                <div class="user-icon"><img src="https://www.starbucks.in/assets/icon/search.svg"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-section">
+        <div class="breadcrumb-content">
+            <div class="breadcrumb">
+                <a href="#">Home</a> > Order
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Section -->
+    <section class="main-section">
+        <div class="main-content ">
+            <div class="store-selection ">
+                <div class="store-info ">
+                    <span class="location-icon"></span>
+                    <span class="store-text ">No Store Selected</span>
+                </div>
+                <div class="time-info">
+                    <span>00 mins</span>
+                </div>
+            </div>
+            
+            <div class="order-type-buttons">
+                <button class="order-btn dine-in-btn">
+                    🍽️ Dine-In
+                </button>
+                <button class="order-btn takeaway-btn ">
+                    📦 Takeaway
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alert -->
+    <section class="alert-section">
+        <div class="alert">
+            <strong>No store found!</strong>
+            <div>Please enter a different location to find the nearest Starbucks.</div>
+            <button class="alert-close">×</button>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="category-section">
+        <div class="category-content">
+            <div class="category-tabs">
+                <button class="category-tab active">Bestseller</button>
+                <button class="category-tab">Drinks</button>
+                <button class="category-tab">Food</button>
+                <button class="category-tab">Merchandise</button>
+                <button class="category-tab">Coffee At Home</button>
+                <button class="category-tab">Ready to Eat</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-content">
+            <h2 class="section-title">Bestseller</h2>
+            <p class="section-subtitle">Everyone's favorite Starbucks put together in a specially curated collection.</p>
+            
+            <div class="products-grid">
+                <!-- Java Chip Frappuccino -->
+                <div class="product-card">
+                    <img src="https://starbucksstatic.cognizantorderserv.com/Items/Small/100501.jpg" alt="Java Chip Frappuccino" class="product-image">
+                    <div class="product-info">
+                        <div class="product-header">
+                            <div class="veg-icon"></div>
+                            <h3 class="product-name">Java Chip Frappuccino</h3>
+                        </div>
+                        <div class="product-details">TALL(354 ml) - 392 kcal</div>
+                        <p class="product-description">Mocha sauce and Frappuccino® chips blended with with Frappu...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹ 441.00</span>
+                            <button class="add-item-btn">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://starbucksstatic.cognizantorderserv.com/Items/Small/103515.jpg" alt="Double Chocolate Chip Frappuccino" class="product-image">
+                    <div class="product-info">
+                        <div class="product-header">
+                            <div class="veg-icon"></div>
+                            <h3 class="product-name">Double Chocolate Chip Frappuccino</h3>
+                        </div>
+                        <div class="product-details">TALL(354 ml) - 415 kcal</div>
+                        <p class="product-description">Rich mocha-flavoured sauce meets up with chocolaty chips, mil...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹ 462.00</span>
+                            <button class="add-item-btn">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://starbucksstatic.cognizantorderserv.com/Items/Small/112539.jpg" alt="Picco Cappuccino" class="product-image">
+                    <div class="product-info">
+                        <div class="product-header">
+                            <div class="veg-icon"></div>
+                            <h3 class="product-name">Picco Cappuccino</h3>
+                        </div>
+                        <div class="product-details">PICCOLO(90 ml) - 56 kcal</div>
+                        <p class="product-description">Dark, Rich in flavour espresso lies in wait under a smoothed...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹ 194.25</span>
+                            <button class="add-item-btn">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="product-card">
+                    <img src="https://starbucksstatic.cognizantorderserv.com/Items/Small/100433.jpg" alt="Caffe Americano" class="product-image">
+                    <div class="product-info">
+                        <div class="product-header">
+                            <div class="veg-icon"></div>
+                            <h3 class="product-name">Caffe Americano</h3>
+                        </div>
+                        <div class="product-details">SHORT(237 ml) - 0 kcal</div>
+                        <p class="product-description">Rich in flavour, full- bodied espresso with hot water in true...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹ 283.50</span>
+                            <button class="add-item-btn">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+
+   
+                <div class="product-card">
+                    <img src="https://starbucksstatic.cognizantorderserv.com/Items/Small/105468.jpg" alt="Cold coffee" class="product-image">
+                    <div class="product-info">
+                        <div class="product-header">
+                            <div class="veg-icon"></div>
+                            <h3 class="product-name">Cold coffee</h3>
+                        </div>
+                        <div class="product-details">TALL(354 ml) - 354 kcal</div>
+                        <p class="product-description">Everybody's favourite indulgence. Crafted expertly with prem...</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹ 304.50</span>
+                            <button class="add-item-btn">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        document.querySelector('.alert-close').addEventListener('click', function() {
+            document.querySelector('.alert').style.display = 'none';
+        });
+
+      
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.add-item-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.textContent = 'Added!';
+                this.style.backgroundColor = '#00704A';
+                setTimeout(() => {
+                    this.textContent = 'Add Item';
+                    this.style.backgroundColor = '#666';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
